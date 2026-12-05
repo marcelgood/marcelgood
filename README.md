@@ -54,6 +54,17 @@ A step-by-step reference implementation in TypeScript/Node.js, where every chang
 
 One result: re-ranking raised first-place retrieval accuracy from 60% to 88%, while hybrid search didn't beat plain keyword search. The measurements decided what stayed.
 
+### AI for developers: [IdeaBlade docs](https://github.com/Breeze/ideablade-docs)
+
+An MCP server that gives AI assistants such as Claude Code the current docs and code of Breeze 3, IdeaBlade Validation and TempHire. What a model remembers about Breeze mostly describes 1.x and 2.x, and IdeaBlade Validation is newer than its training, so it writes code that looks right and doesn't compile. Reading the docs pages instead fills its context: one Breeze API reference page runs to 60,000 characters. This server returns a few passages of at most 1,500 characters, each with its source and a link, and the assistant reads more only when it needs to.
+
+- **Hybrid search** over PostgreSQL with pgvector, with embeddings made on your own machine by a local Ollama model, and optional reranking by Claude Haiku at about $0.001 a search. On 68 graded questions about Breeze 3, reranking raised the questions answered by the first passage from 43 to 56.
+- **Sources kept current:** an Angular admin client adds docs sites and GitHub repositories, with or without their code, and schedules their updates, which re-embed only what changed.
+- **OAuth 2.1 sign-in,** with the server as its own authorization server, so Claude Code needs nothing but the URL. A Claude Code plugin adds the skill that tells Claude to look things up before writing code.
+- **One Docker container** runs it all: the server, PostgreSQL and Ollama with the model, on the CPU or an NVIDIA GPU.
+
+Built with Claude Code, like TempHire.
+
 ### Open source
 
 I'm part of the IdeaBlade team behind the [Breeze](https://github.com/Breeze) data management libraries, BreezeJS for JavaScript/TypeScript and BreezeSharp for .NET, used by companies around the world, including [Breeze 3](https://github.com/Breeze/breeze-client-v3), the ESM rewrite for modern TypeScript released in 2026, and the [Breeze .NET server](https://github.com/Breeze/breeze-server-v3) for ASP.NET Core and EF Core.
