@@ -55,6 +55,17 @@ A step-by-step reference implementation in TypeScript/Node.js, where every chang
 
 One result: re-ranking raised first-place retrieval accuracy from 60% to 88%, while hybrid search didn't beat plain keyword search. The measurements decided what stayed.
 
+### AI agent at home: [Smart Thermostat agent](https://github.com/marcelgood/thermostat-agent)
+
+20.5 °C feels colder on a windy, wet day than on a sunny one, because a thermostat measures the air but not the heat you lose to cold windows. I kept correcting mine by hand, so I built an agent that does it: every 20 minutes it checks the weather and, when needed, moves my Nest's setpoint by up to 1.5 °C. It runs in Docker on a Raspberry Pi and controls the heating in my house.
+
+- **The model proposes, code decides:** Claude suggests an offset and explains why. Plain TypeScript limits, rounds and rate-limits it, and only that code sets the thermostat. The agent also backs off when somebody changes the temperature by hand.
+- **A workflow around the agent:** a LangGraph graph handles the predictable steps, such as pausing while nobody is home, and asks Claude only when conditions have changed. An MCP server connects it to the thermostat, through Homebridge, and to the weather.
+- **Evals for a question without one right answer:** 26 situations, each asked several times, show whether a prompt change keeps the answers in range and how much they vary from run to run.
+- **Privacy:** the model and the weather service get a location rounded to about 1 km, never a street address.
+
+Built in TypeScript with LangChain and Claude, and with Claude Code.
+
 ### AI for developers: [IdeaBlade docs](https://github.com/Breeze/ideablade-docs)
 
 An MCP server that gives AI assistants such as Claude Code the current docs and code of Breeze 3, IdeaBlade Validation and TempHire. What a model remembers about Breeze mostly describes 1.x and 2.x, and IdeaBlade Validation is newer than its training, so it writes code that looks right and doesn't compile. Reading the docs pages instead fills its context: one Breeze API reference page runs to 60,000 characters. This server returns a few passages of at most 1,500 characters, each with its source and a link, and the assistant reads more only when it needs to.
